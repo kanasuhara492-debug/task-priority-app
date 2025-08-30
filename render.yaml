@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: task-priority-app
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+    autoDeploy: true
+    disk:
+      name: tasker-data
+      mountPath: /opt/data
+      sizeGB: 1

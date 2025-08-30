@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="mb-8">
+    <h2 class="text-xl font-semibold mb-4">全タスク（完了含む）</h2>
+
+    {% if tasks %}
+      <ul class="space-y-3">
+        {% for t in tasks %}
+          {% set overdue = t.due_at < now and not t.completed %}
+          <li class="bg-white rounded-xl shadow p-4 flex items-start justify-between opacity-100 {% if t.completed %}border border-dashed{% endif %}">
+            <div class="flex items-start space-x-3">
+              <input type="checkbox" class="mt-1 h-5 w-5 toggle-complete" data-task-id="{{ t.id }}" {% if t.completed %}checked{% endif %}>
+              <div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-lg font-semibold {% if t.completed %}line-through text-gray-500{% endif %}">{{ t.name }}</span>
+                  <span class="px-2 py-0.5 text-xs rounded-full
+                    {% if t.priority == 'A' %} bg-red-100 text-red-700 {% elif t.priority == 'B' %} bg-yellow-100 text-yellow-700 {% else %} bg-gray-100 text-gray-700 {% endif %}">
+                    優先度 {{ t.priority }}
+                  </span>
+                  {% if t.completed %}
+                    <span class="px-2 py-0.5 text-xs rounded-full bg-green-100 text-green-700">完了</span>
+                  {% endif %}
+                </div>
+                <div class="text-sm text-gray-600 mt-1">
+                  カテゴリ：<span class="font-medium">{{ t.category.name }}</span>
+                </div>
+                <div class="text-sm mt-1">
+                  期限：
+                  <span class="font-mono {% if overdue %}text-red-600 font-semibold{% else %}text-gray-800{% endif %}">
+                    {{ t.due_at|format_dt }}
+                    {% if overdue %}(期限超過){% endif %}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-gray-600">タスクはまだ登録されていません。</p>
+    {% endif %}
+  </section>
+{% endblock %}
